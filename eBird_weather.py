@@ -162,7 +162,7 @@ def main():
     weather_time = datetime.today()
 
     state_col1, state_col2 = st.columns([1, 1.5])
-    state_col1.radio("State", ["NY", "Other State"], horizontal=True, label_visibility="collapsed", key="radio_state")
+    state_col1.radio("State", ["VA", "NY", "Other State"], horizontal=True, label_visibility="collapsed", key="radio_state")
     time_zone = 'America/New_York'
     if st.session_state.radio_state != "Other State":
         hotspot_data = load_eBird_hotspots(st.session_state.radio_state)
@@ -177,8 +177,9 @@ def main():
             st.stop()
             # st.write(time_zone)
 
-    time_col1, time_col2 = st.columns(2)
-    time_col1.radio("Time", [f"Current: {(datetime.now(zoneinfo.ZoneInfo(time_zone)).strftime('%m-%d-%y %H:%M'))}", "Other Time"], horizontal=True, label_visibility="collapsed",
+    time_col1, time_col2 = st.columns([5, 1])
+    time_col1.radio("Time", [f"Current: {(datetime.now(zoneinfo.ZoneInfo(time_zone)).strftime('%m-%d-%y %H:%M'))}",
+                             "Other Time"], horizontal=True, label_visibility="collapsed",
               key="radio_time")
     utc_offset = 24 - (datetime.now(zoneinfo.ZoneInfo(time_zone)).utcoffset().seconds/3600)
     # st.write(utc_offset)
@@ -225,12 +226,20 @@ if __name__ == "__main__":
                     [data-testid="stMetricLabel"] {
                         justify-content: center;
                     }
-                    </style>""", unsafe_allow_html=True)
+                    [data-testid="column"] {
+                        width: calc(25% - 1rem) !important;
+                        flex: 1 1 calc(25% - 1rem) !important;
+                        min-width: calc(25% - 1rem) !important;
+                    }
+                    <div style='text-align: center; color: gray; font-size: 14px;'>
+                        © 2026 Your Name | Built with Streamlit
+                    </div>
+                    </style>""",
+                    unsafe_allow_html=True)
     hide_streamlit_style = """ <style>
                   MainMenu {visibility: hidden;}
                   header {visibility: hidden;}
+                  footer {visibility: hidden;}
                   </style>"""
     st.markdown(hide_streamlit_style, unsafe_allow_html=True)
     main()
-    # footer {visibility: hidden;}
-    
