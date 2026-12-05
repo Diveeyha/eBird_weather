@@ -123,7 +123,7 @@ def main():
     weather_time = datetime.today()
 
     state_col1, state_col2 = st.columns([1, 1.5])
-    state_col1.radio("State", ["VA", "NY", "Other State"], horizontal=True, label_visibility="collapsed", key="radio_state")
+    state_col1.radio("State", ["NY", "Other State"], horizontal=True, label_visibility="collapsed", key="radio_state")
     time_zone = 'America/New_York'
     if st.session_state.radio_state != "Other State":
         hotspot_data = load_eBird_hotspots(st.session_state.radio_state)
