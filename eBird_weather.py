@@ -191,7 +191,20 @@ if __name__ == "__main__":
                         flex: 1 1 calc(25% - 1rem) !important;
                         min-width: calc(25% - 1rem) !important;
                     }
-                </style>
+                           /* Custom Copyright Footer */
+            .custom-footer {
+                position: fixed;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                background-color: var(--background-color);
+                color: gray;
+                text-align: center;
+                padding: 10px 0;
+                font-size: 14px;
+                z-index: 999;
+            }
+        </style>
 
                 <div class="custom-footer">
                     © 2026 Your Name | Built with Streamlit
