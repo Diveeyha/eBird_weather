@@ -7,7 +7,6 @@ import pandas as pd
 import us
 import zoneinfo
 import time
-# import datetime
 from datetime import datetime, timedelta
 from dateutil import tz
 from timezonefinder import TimezoneFinder
@@ -17,43 +16,7 @@ def get_timezone(lat, lng):
     tf = TimezoneFinder()
     tz = tf.timezone_at(lat=lat, lng=lng)
     return tz
-
-# from streamlit.components.v1 import html
-#
-#stre
-# # Define javascript
-# my_js = """
-# <!DOCTYPE html>
-# <html>
-# <body>
-#
-# <button onclick="getLocation()">Try It</button>
-#
-# <p id="demo"></p>
-#
-# <script>
-# const x = document.getElementById("demo");
-# const gps = new Array(position.coords.latitude, position.coords.longitude);
-#
-# function getLocation() {
-#   if (navigator.geolocation) {
-#     navigator.geolocation.getCurrentPosition(showPosition);
-#     return gps;
-#   } else {
-#     x.innerHTML = "Geolocation is not supported by this browser.";
-#   }
-# }
-#
-# function showPosition(position) {
-#   x.innerHTML = "Latitude: " + position.coords.latitude +
-#   "<br>Longitude: " + position.coords.longitude;
-# }
-# </script>
-#
-# </body>
-# </html>
-# """
-
+    
 
 @st.cache_data(ttl=60*60*12)
 def get_merry_sky(lat, lon):
@@ -70,7 +33,6 @@ def get_info(hour_w, lat, lon, utc_offset):
         rounded_value = now.replace(second=0, microsecond=0, minute=0, hour=hour_w) + timedelta(hours=utc_offset)
     m_hourly = get_merry_sky(lat, lon)
     adj_now = rounded_value.timestamp()
-    # time = datetime.fromtimestamp(adj_now).strftime('%Y-%m-%d %H:%M:%S')
     time = datetime.fromtimestamp(adj_now)
     for i in m_hourly:
         if i["time"] == adj_now:
@@ -151,7 +113,6 @@ def eBird_hotspot_dropdown(data, weather_time, utc_offset):
     if st.session_state.filter_hotspot:
         lat_input = location_value('lat', data, 'locName', st.session_state.filter_hotspot)
         lon_input = location_value('lng', data, 'locName', st.session_state.filter_hotspot)
-        # st.write(lat_input, lon_input)
 
         get_info(weather_time.hour, lat_input, lon_input, utc_offset)
 
@@ -167,7 +128,6 @@ def main():
     if st.session_state.radio_state != "Other State":
         hotspot_data = load_eBird_hotspots(st.session_state.radio_state)
         time_zone = 'America/New_York'
-        # st.write(time_zone)
 
     else:
         if state_col2.selectbox("State:", state_dropdown_options(), index=None, label_visibility="collapsed", key="filter_state"):
@@ -175,18 +135,13 @@ def main():
             time_zone = us.states.lookup(st.session_state.filter_state).capital_tz
         else:
             st.stop()
-            # st.write(time_zone)
 
     time_col1, time_col2 = st.columns([5, 1])
     time_col1.radio("Time", [f"Current: {(datetime.now(zoneinfo.ZoneInfo(time_zone)).strftime('%m-%d-%y %H:%M'))}",
                              "Other Time"], horizontal=True, label_visibility="collapsed",
               key="radio_time")
     utc_offset = 24 - (datetime.now(zoneinfo.ZoneInfo(time_zone)).utcoffset().seconds/3600)
-    # st.write(utc_offset)
-    # st.write(datetime.now())
-    # st.write(datetime.now(zoneinfo.ZoneInfo(time_zone)))
-    # st.write(datetime.timestamp(time.time()))
-    # st.write(time.astimezone(tz.gettz(get_timezone(lat, lon))).strftime('%Y-%m-%d %H:%M:%S'))
+
     if st.session_state.radio_time == "Other Time":
         weather_time = time_col2.time_input('Input time', datetime.now(zoneinfo.ZoneInfo(time_zone)), label_visibility="collapsed", step=3600)
     st.markdown("#")
