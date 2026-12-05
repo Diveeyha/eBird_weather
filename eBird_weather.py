@@ -150,48 +150,52 @@ def main():
 
 # Run main
 if __name__ == "__main__":
-    st.set_page_config(page_icon='💨', initial_sidebar_state='expanded')
-    st.markdown("""<style>
-                    /* Hide default Streamlit elements */
-                    #MainMenu {visibility: hidden;}
-                    header {visibility: hidden;}
-                    footer {visibility: hidden;}
-                    
-                    body {text-align: center}
-                    p {text-align: center} 
-                    button {float: center} 
-                    [data-testid=stVerticalBlock]{
-                        gap: 0rem
-                    }
-                    [data-testid=stHorizontalBlock]{
-                        gap: 0rem
-                    }
-                    [data-testid=stForm] [data-testid=stHorizontalBlock] 
-                    [data-testid=stHorizontalBlock] [data-testid=column]
-                    {
-                        width: calc(25% - 1rem) !important;
-                        flex: 1 1 calc(25% - 1rem) !important;
-                        min-width: calc(20% - 1rem) !important;
-                    }
-                    [data-testid=stSidebarUserContent] {
-                        margin-top: -75px;
-                    }
-                    .block-container {
-                        padding-top: 1.3rem;
-                        padding-bottom: 5rem;
-                    }
-                    hr:first-child {
-                        margin-top: -0.1px;
-                    }
-                    [data-testid="stMetricLabel"] {
-                        justify-content: center;
-                    }
-                    [data-testid="column"] {
-                        width: calc(25% - 1rem) !important;
-                        flex: 1 1 calc(25% - 1rem) !important;
-                        min-width: calc(25% - 1rem) !important;
-                    }
-                           /* Custom Copyright Footer */
+  st.set_page_config(page_icon="💨", initial_sidebar_state="expanded")
+
+  st.markdown(
+      """
+        <style>
+            /* Hide default Streamlit elements */
+            #MainMenu {visibility: hidden;}
+            header {visibility: hidden;}
+            footer {visibility: hidden;}
+
+            /* Your custom layout rules */
+            body {text-align: center;}
+            p {text-align: center;} 
+            button {float: center;} 
+            [data-testid=stVerticalBlock] {
+                gap: 0rem;
+            }
+            [data-testid=stHorizontalBlock] {
+                gap: 0rem;
+            }
+            [data-testid=stForm] [data-testid=stHorizontalBlock] 
+            [data-testid=stHorizontalBlock] [data-testid=column] {
+                width: calc(25% - 1rem) !important;
+                flex: 1 1 calc(25% - 1rem) !important;
+                min-width: calc(20% - 1rem) !important;
+            }
+            [data-testid=stSidebarUserContent] {
+                margin-top: -75px;
+            }
+            .block-container {
+                padding-top: 1.3rem;
+                padding-bottom: 5rem; /* Keeps content above the fixed footer */
+            }
+            hr:first-child {
+                margin-top: -0.1px;
+            }
+            [data-testid="stMetricLabel"] {
+                justify-content: center;
+            }
+            [data-testid="column"] {
+                width: calc(25% - 1rem) !important;
+                flex: 1 1 calc(25% - 1rem) !important;
+                min-width: calc(25% - 1rem) !important;
+            }
+
+            /* Custom Copyright Footer */
             .custom-footer {
                 position: fixed;
                 left: 0;
@@ -206,10 +210,12 @@ if __name__ == "__main__":
             }
         </style>
 
-                <div class="custom-footer">
-                    © 2026 Your Name | Built with Streamlit
-                </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    main()
+        <div class="custom-footer">
+            © 2026 Your Name | Built with Streamlit
+        </div>
+    """,
+      unsafe_allow_html=True,
+  )
+
+  main()
+
