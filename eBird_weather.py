@@ -197,6 +197,11 @@ def main():
 if __name__ == "__main__":
     st.set_page_config(page_icon='💨', initial_sidebar_state='expanded')
     st.markdown("""<style>
+                    /* Hide default Streamlit elements */
+                    #MainMenu {visibility: hidden;}
+                    header {visibility: hidden;}
+                    footer {visibility: hidden;}
+                    
                     body {text-align: center}
                     p {text-align: center} 
                     button {float: center} 
@@ -231,15 +236,12 @@ if __name__ == "__main__":
                         flex: 1 1 calc(25% - 1rem) !important;
                         min-width: calc(25% - 1rem) !important;
                     }
-                    <div style='text-align: center; color: gray; font-size: 14px;'>
-                        © 2026 Your Name | Built with Streamlit
-                    </div>
-                    </style>""",
-                    unsafe_allow_html=True)
-    hide_streamlit_style = """ <style>
-                  MainMenu {visibility: hidden;}
-                  header {visibility: hidden;}
-                  footer {visibility: hidden;}
-                  </style>"""
-    st.markdown(hide_streamlit_style, unsafe_allow_html=True)
+                </style>
+
+                <div class="custom-footer">
+                    © 2026 Your Name | Built with Streamlit
+                </div>
+            """,
+            unsafe_allow_html=True,
+        )
     main()
